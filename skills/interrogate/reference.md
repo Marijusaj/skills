@@ -47,8 +47,8 @@ and a new round. The build's departures from the design go in a closing
 
 > Research the code first so the questions are concrete. Then interrogate me
 > until you know what to build: rounds of questions, each carrying your
-> recommended answer and the trade-off behind it. Only ask what would change
-> the build; take the obvious default elsewhere and tell me you did. Capture
+> recommended answer and the trade-off behind it. Visit every branch of the
+> design: ask the obvious defaults too, as recommendations I can accept with
+> a yes, and assume nothing silently. Capture
 > my answers to `docs/decisions/` as you go, and my words to `GLOSSARY.md`.
-> Stop when you can write the acceptance criteria without guessing, and say
-> so. Have a fresh agent read the design cold before you plan. Then build.
+> Stop when every branch is visited and nothing is assumed, and say so. Have a fresh agent read the design cold before you plan. Then build.

@@ -54,11 +54,12 @@ the other way.
 
 **Facts are yours, decisions are the owner's.** A fact the code, the data or
 the web can answer goes to a subagent; only the questions downstream of it
-wait. Ask what the owner can judge from their side (what users see, what the
-system may do on its own, what it costs, what must never happen). **Only ask
-what changes the build**: take a cheap-to-reverse default and name it in your
-next message. An owner who rejects the options and writes their own answer is
-telling you the question was framed wrong: ask again, framed their way.
+wait. **Visit every branch**: each decision in the tree goes to the owner,
+the cheap and the obvious ones too. A default is a recommendation, so ask it,
+worded so "yes" accepts it. Frame each from the owner's side (what users see,
+what the system may do on its own, what it costs, what must never happen). An
+owner who rejects the options and writes their own answer is telling you the
+question was framed wrong: ask again, framed their way.
 
 **Grill the language as you go.** A term that conflicts with the glossary,
 a fuzzy word ("account": customer or user?), a claim the code contradicts:
@@ -74,8 +75,10 @@ surprising and a real trade-off gets an ADR (formats: `domain-docs.md`, read
 when you write the first term or ADR). **Done when** every answered question
 is in the file, including the deferred ones.
 
-Stop on confidence, not on a round count: say out loud "the frontier is empty
-and I can write the acceptance criteria without guessing" when it is true.
+Stop when the frontier is empty, not on a round count or on feeling ready:
+keep asking rounds until every branch is visited. Then say out loud "the
+frontier is empty: every branch is visited and nothing is assumed", and list
+any decision you made without asking. **Done when** that list is empty.
 
 ## 4. Design, then a cold read
 
