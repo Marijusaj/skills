@@ -25,6 +25,9 @@ research ─▶ premise ─▶ round ─▶ capture ─▶ frontier empty? ─�
 says `no repo`. Say "no-repo mode" in your first message and read
 `no-repo.md` before round 1: every step runs, with its repo parts replaced.
 
+**Issues mode**: when the args say `issues`, or the repo's `CLAUDE.md` names
+GitHub Issues as its backlog. Say "issues mode" in your first message.
+
 ## 1. Research, then check the premise
 
 Read the surface doc for the area, then the modules the change lands in; spawn
@@ -103,7 +106,8 @@ captured. Then wait for the owner's go.
 
 Write the plan from the decisions file, not from memory of the chat; a
 delegated subagent gets that file as its *Read first*. One thin slice;
-everything else the rounds surfaced goes to the surface doc's *Next* now. At
+everything else the rounds surfaced goes to the surface doc's *Next* now (in
+issues mode, to GitHub issues: read `issues.md` first). At
 ship time, mark each captured block `built`, `deferred` or `superseded`
 (`reference.md` § *At ship time*). **Done when** no block is left without a
 status.
