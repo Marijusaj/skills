@@ -1,13 +1,13 @@
 ---
 name: ship-merge
-description: Take the current branch all the way out. Commit, squash, rebase, run the repo's gates, walk it if it is user-visible, then push and merge under a remote lock so parallel agents cannot collide. Any git repo; reads .claude/ship.json when present.
+description: Take the current branch all the way out, gated, reviewed and merged under a lock. Use when the owner says "merge", "merge it", "ship it" or "push it out" about the current branch, or types /ship-merge; and when a skill step the owner approved calls it (delivering a ticket, landing a spec's docs). Only the owner's word starts it, never your own judgement that the work is finished.
 argument-hint: "[--lane l|m|h --reason \"why\"] [optional PR title]"
-disable-model-invocation: true
 ---
 
 # /ship-merge
 
-Invoking `/ship-merge` **is** the permission. Stop only for a red gate, a conflict
+The owner's word **is** the permission: `/ship-merge`, "merge", "ship it", a
+go that named the merge, or asking for a ticket to be delivered. Stop only for a red gate, a conflict
 that needs a judgement about intent, a secret or data-dropping migration in the
 diff, a lock you would have to break, or one of risk-review's two questions
 (a high-risk merge, blocking findings left after the last round).
@@ -133,6 +133,9 @@ for attempt in 1 2 3:
     push --force-with-lease; open or ready the PR; gh pr merge --squash
     release(); break
 ```
+
+**A branch that delivers an issue** (named `ticket-<n>-...`, or the caller
+said so) opens its PR body with `Closes #<n>`, so the merge closes the issue.
 
 **Lane H asks once, before the first `acquire`:** open the PR (ready, not
 merged), then ask the owner one question: what changed, what review found and

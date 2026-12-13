@@ -42,7 +42,7 @@ and a new round. The build's departures from the design go in a closing
 - Rewrite the present-tense section, delete the *Next* item that shipped.
 - Mark each captured block `built`, `deferred` or `superseded`. An answer left
   unbuilt goes to the *Next* list of the surface it belongs to, or it is lost.
-  In issues mode it goes to an issue and the status reads `deferred → #N`.
+  In issues mode every block becomes part of a ticket and reads `ticket → #N`.
 
 ## The framing that produces this, written out
 

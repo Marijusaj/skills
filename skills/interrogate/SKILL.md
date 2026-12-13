@@ -1,6 +1,6 @@
 ---
 name: interrogate
-description: Interrogate the owner until you know what to build, in rounds of questions that each carry your recommended answer, then capture the answers, check the design with a cold reader, plan and build. Use when the owner says "interrogate me", "grill me", "ask me questions until you know what to build" or "give me your recommended answer"; when a non-trivial feature or fix starts from a goal not yet pinned to decisions; and before spawning implementation subagents. Also for a plan that is not code (a decision, a purchase, a trip, a talk): it runs in no-repo mode.
+description: Interrogate the owner until you know what to build, in rounds of questions that each carry your recommended answer, then capture the answers, check the design with a cold reader, then plan and build, or file the plan as GitHub tickets in a repo that uses them. Use when the owner says "interrogate me", "grill me", "ask me questions until you know what to build" or "give me your recommended answer"; when a non-trivial feature or fix starts from a goal not yet pinned to decisions; and before spawning implementation subagents. Also for a plan that is not code (a decision, a purchase, a trip, a talk): it runs in no-repo mode.
 ---
 
 # Interrogate
@@ -15,7 +15,8 @@ research ─▶ premise ─▶ round ─▶ capture ─▶ frontier empty? ─�
    ▲                                                ▲             │
    └── facts (subagent) ────────────────────────────┴─────────────┘
                                                    │yes
-            design ─▶ builder check ─▶ last round (owner's pile) ─▶ plan ─▶ build
+   design ─▶ builder check ─▶ last round (owner's pile) ─▶ plan ─▶ build
+                                        issues mode ───────┴─▶ spec + tickets
 ```
 
 **Round format** comes from the args: `cards` or `list`. With neither, use
@@ -25,8 +26,9 @@ research ─▶ premise ─▶ round ─▶ capture ─▶ frontier empty? ─�
 says `no repo`. Say "no-repo mode" in your first message and read
 `no-repo.md` before round 1: every step runs, with its repo parts replaced.
 
-**Issues mode**: when the args say `issues`, or the repo's `CLAUDE.md` names
-GitHub Issues as its backlog. Say "issues mode" in your first message.
+**Issues mode**: when the repo's `CLAUDE.md` names GitHub Issues as its
+backlog, or the args say `issues`. Say "issues mode" in your first message.
+Steps 1 to 4 run unchanged; step 5 files tickets where it would build.
 
 ## 1. Research, then check the premise
 
@@ -102,12 +104,16 @@ returns into three piles:
 **Done when** every builder question sits in a pile and the last round is
 captured. Then wait for the owner's go.
 
-## 5. Plan, build, close the loop
+## 5. File tickets, or plan and build
 
-Write the plan from the decisions file, not from memory of the chat; a
-delegated subagent gets that file as its *Read first*. One thin slice;
-everything else the rounds surfaced goes to the surface doc's *Next* now (in
-issues mode, to GitHub issues: read `issues.md` first). At
+**Issues mode:** call the Skill tool with "tickets" (under the plugin,
+"mj:tickets") and args `file <decisions file>`. The whole plan becomes a spec
+and tickets; **nothing is built in this session**. **Done when** every
+captured block reads `ticket → #N` and the owner has the spec link.
+
+**Otherwise:** write the plan from the decisions file, not from memory of the
+chat; a delegated subagent gets that file as its *Read first*. One thin slice;
+everything else the rounds surfaced goes to the surface doc's *Next* now. At
 ship time, mark each captured block `built`, `deferred` or `superseded`
 (`reference.md` § *At ship time*). **Done when** no block is left without a
 status.
