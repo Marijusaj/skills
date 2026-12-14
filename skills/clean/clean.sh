@@ -355,7 +355,7 @@ survey_repo() {
   git fetch --quiet --prune origin 2>/dev/null
   # A clone made before the remote had its default branch, or a default changed
   # since, has no origin/HEAD. Guessing `main` then skipped the whole repo when
-  # the default was something else (savras: `development`), so ask the remote.
+  # the default was something else (`development`, say), so ask the remote.
   git symbolic-ref --quiet refs/remotes/origin/HEAD >/dev/null 2>&1 || git remote set-head origin --auto >/dev/null 2>&1
   DEF=$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null | sed 's|^origin/||'); DEF=${DEF:-main}
   git rev-parse --verify --quiet "origin/$DEF" >/dev/null || { row KEEP repo "$(tilde "$R")" "" "no origin/$DEF, skipped"; return; }
