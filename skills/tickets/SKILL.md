@@ -33,6 +33,9 @@ spec #10              label: spec          the why, links the decisions file
 - Under the plugin, a skill a route calls carries the prefix (`mj:ship-merge`).
 - Needs `gh` 2.94 or later (`--parent`, `--blocked-by`). Older: stop and tell
   the owner to upgrade it.
+- **In a cloud thread** `gh issue` is refused (`403: GitHub GraphQL is not
+  available`) and `ship-merge` is absent. Read `cloud.md` before the route: it
+  replaces those commands, the version rule above, and who merges.
 
 ## Pick the route
 
